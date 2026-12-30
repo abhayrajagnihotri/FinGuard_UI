@@ -108,3 +108,10 @@ To enable type-aware lint rules in production, install `tsrs` and update `.oxlin
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list.
+
+
+
+## Collaboration
+
+This project is developed with collaborative contributions
+to improve code quality, maintainability, and development practices.
