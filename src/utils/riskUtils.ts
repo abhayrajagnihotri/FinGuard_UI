@@ -20,19 +20,21 @@ function decisionToStatus(decision: ApiTransaction['risk_decision']): Transactio
  */
 export function mapApiTx(api: ApiTransaction): Transaction {
   return {
-    id:          api.id,
-    amount:      api.amount_minor / 100,
-    currency:    api.currency,
-    sender:      api.customer_id,
-    receiver:    api.merchant_id,
-    type:        api.payment_method,
-    timestamp:   api.created_at,
-    riskScore:   api.risk_score,
-    riskLevel:   getRiskLevel(api.risk_score),
-    status:      decisionToStatus(api.risk_decision),
-    description: api.triggered_rule_ids.length > 0
-                   ? api.triggered_rule_ids.join(', ')
-                   : undefined,
+    id:             api.id,
+    amount:         api.amount_minor / 100,
+    currency:       api.currency,
+    sender:         api.customer_id,
+    receiver:       api.merchant_id,
+    type:           api.payment_method,
+    timestamp:      api.created_at,
+    riskScore:      api.risk_score,
+    riskLevel:      getRiskLevel(api.risk_score),
+    status:         decisionToStatus(api.risk_decision),
+    countryCode:    api.country_code,
+    triggeredRules: api.triggered_rule_ids ?? [],
+    description:    api.triggered_rule_ids?.length > 0
+                      ? api.triggered_rule_ids.join(', ')
+                      : undefined,
   };
 }
 

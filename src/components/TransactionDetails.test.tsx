@@ -14,6 +14,8 @@ const TX: Transaction = {
   riskScore: 78,
   riskLevel: 'high',
   status: 'blocked',
+  countryCode: 'US',
+  triggeredRules: ['HIGH_AMOUNT'],
   description: 'Suspicious wire transfer',
 };
 

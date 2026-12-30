@@ -8,11 +8,13 @@ const TX: Transaction[] = [
     id: 'TXN-001', amount: 250, currency: 'USD', sender: 'Alice', receiver: 'Bob',
     type: 'domestic', timestamp: '2025-01-01T00:00:00Z',
     riskScore: 12, riskLevel: 'low', status: 'approved',
+    countryCode: 'US', triggeredRules: [],
   },
   {
     id: 'TXN-002', amount: 5000, currency: 'USD', sender: 'Corp', receiver: 'Offshore',
     type: 'international', timestamp: '2025-01-02T00:00:00Z',
     riskScore: 75, riskLevel: 'high', status: 'blocked',
+    countryCode: 'US', triggeredRules: ['HIGH_AMOUNT'],
   },
 ];
 

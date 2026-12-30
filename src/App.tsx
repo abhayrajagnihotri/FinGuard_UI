@@ -5,12 +5,14 @@ import { createTransaction, fetchTransactions } from './api/transactions';
 import TransactionForm from './components/TransactionForm';
 import TransactionTable from './components/TransactionTable';
 import TransactionDetails from './components/TransactionDetails';
+import TransactionInvestigationPanel from './components/TransactionInvestigationPanel';
 import RiskChart from './components/RiskChart';
 import './App.css';
 
 export default function App() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [selected, setSelected]         = useState<Transaction | null>(null);
+  const [investigating, setInvestigating] = useState<Transaction | null>(null);
   const [loading, setLoading]           = useState(false);
   const [fetchError, setFetchError]     = useState<string | null>(null);
   const [submitError, setSubmitError]   = useState<string | null>(null);
@@ -59,6 +61,7 @@ export default function App() {
       const tx = mapApiTx(apiTx);
       setTransactions((prev) => [tx, ...prev]);
       setSelected(tx);
+      setInvestigating(tx);
       setNewId(tx.id);
       setActiveTab('history');
     } catch (err: unknown) {
@@ -70,6 +73,7 @@ export default function App() {
   }
 
   return (
+    <>
     <div className={`app-shell${dark ? '' : ' light'}`}>
       {/* ── Header ── */}
       <header className="app-header">
@@ -140,7 +144,7 @@ export default function App() {
                 <TransactionTable
                   transactions={transactions}
                   selectedId={selected?.id}
-                  onSelect={setSelected}
+                  onSelect={(tx) => { setSelected(tx); setInvestigating(tx); }}
                   newId={newId}
                 />
               </div>
@@ -164,6 +168,17 @@ export default function App() {
         </aside>
       </main>
     </div>
+
+    {/* ── Transaction Investigation Panel (modal overlay) ── */}
+    {investigating && (
+      <TransactionInvestigationPanel
+        transactionId={investigating.id}
+        seed={investigating}
+        onClose={() => setInvestigating(null)}
+        dark={dark}
+      />
+    )}
+    </>
   );
 }
 

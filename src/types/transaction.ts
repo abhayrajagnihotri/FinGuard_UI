@@ -2,16 +2,18 @@ export type RiskLevel = 'low' | 'medium' | 'high';
 
 export interface Transaction {
   id: string;
-  amount: number;        // in major currency units (dollars/euros)
+  amount: number;             // in major currency units (dollars/euros)
   currency: string;
-  sender: string;        // customer_id from the API
-  receiver: string;      // merchant_id from the API
-  type: string;          // payment_method from the API
-  timestamp: string;     // ISO string
-  riskScore: number;     // 0–100
+  sender: string;             // customer_id from the API
+  receiver: string;           // merchant_id from the API
+  type: string;               // payment_method from the API
+  timestamp: string;          // ISO string
+  riskScore: number;          // 0–100
   riskLevel: RiskLevel;
   status: 'approved' | 'flagged' | 'blocked';
-  description?: string;  // triggered_rule_ids joined, if any
+  countryCode: string;        // ISO 2-char country code
+  triggeredRules: string[];   // raw rule IDs from the API
+  description?: string;       // triggered_rule_ids joined, if any
 }
 
 export interface TransactionFormData {

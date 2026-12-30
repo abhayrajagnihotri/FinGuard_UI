@@ -31,6 +31,19 @@ export async function createTransaction(
   return json.data;
 }
 
+// ── GET /api/v1/transactions/:id ──────────────────────────────────────────────
+export async function fetchTransactionByID(id: string): Promise<ApiTransaction> {
+  const res = await fetch(`${BASE}/api/v1/transactions/${encodeURIComponent(id)}`);
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error((body as { error?: string }).error ?? `HTTP ${res.status}`);
+  }
+
+  const json = (await res.json()) as { data: ApiTransaction };
+  return json.data;
+}
+
 // ── GET /api/v1/transactions ──────────────────────────────────────────────────
 export async function fetchTransactions(limit = 50): Promise<ApiTransaction[]> {
   const res = await fetch(`${BASE}/api/v1/transactions?limit=${limit}`);
