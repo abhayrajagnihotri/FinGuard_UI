@@ -12,6 +12,8 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     riskScore: 12,
     riskLevel: 'low',
     status: 'approved',
+    countryCode: 'US',
+    triggeredRules: [],
     description: 'Monthly rent payment',
   },
   {
@@ -25,6 +27,8 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     riskScore: 68,
     riskLevel: 'medium',
     status: 'flagged',
+    countryCode: 'US',
+    triggeredRules: ['HIGH_AMOUNT'],
     description: 'Consulting fees',
   },
   {
@@ -38,6 +42,8 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     riskScore: 92,
     riskLevel: 'high',
     status: 'blocked',
+    countryCode: 'US',
+    triggeredRules: ['HIGH_AMOUNT', 'HIGH_VELOCITY'],
     description: 'No description provided',
   },
   {
@@ -51,6 +57,8 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     riskScore: 8,
     riskLevel: 'low',
     status: 'approved',
+    countryCode: 'DE',
+    triggeredRules: [],
     description: 'E-commerce purchase',
   },
   {
@@ -64,6 +72,8 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     riskScore: 55,
     riskLevel: 'medium',
     status: 'flagged',
+    countryCode: 'US',
+    triggeredRules: ['HIGH_AMOUNT'],
     description: 'Property deposit',
   },
 ];

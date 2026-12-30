@@ -14,7 +14,6 @@ const LEVELS = [
 function buildArcs(low: number, med: number, high: number) {
   const total = low + med + high || 1;
   const r = 42;
-  const cx = 52, cy = 52;
   const circ = 2 * Math.PI * r;
   const gap = 3; // degrees gap between arcs
 
