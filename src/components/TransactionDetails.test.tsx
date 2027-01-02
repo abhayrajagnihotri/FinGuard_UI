@@ -23,7 +23,7 @@ describe('TransactionDetails', () => {
   it('shows placeholder when no transaction is selected', () => {
     render(<TransactionDetails transaction={null} onClose={vi.fn()} />);
     expect(screen.getByTestId('details-empty')).toBeInTheDocument();
-    expect(screen.getByText('Select a transaction to view details')).toBeInTheDocument();
+    expect(screen.getByText('Nothing selected')).toBeInTheDocument();
   });
 
   it('renders transaction ID as heading', () => {
@@ -65,8 +65,9 @@ describe('TransactionDetails', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it('shows BLOCKED status', () => {
+  it('shows Blocked status chip', () => {
     render(<TransactionDetails transaction={TX} onClose={vi.fn()} />);
-    expect(screen.getByText('BLOCKED')).toBeInTheDocument();
+    // Status chip renders the text "Blocked"
+    expect(screen.getByText('Blocked')).toBeInTheDocument();
   });
 });

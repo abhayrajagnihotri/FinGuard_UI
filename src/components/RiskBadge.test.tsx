@@ -23,15 +23,21 @@ describe('RiskBadge', () => {
     expect(screen.getByTestId('risk-badge')).toHaveTextContent('85');
   });
 
-  it('applies correct color for high risk', () => {
+  it('applies danger chip class for high risk', () => {
     render(<RiskBadge level="high" />);
     const badge = screen.getByTestId('risk-badge');
-    expect(badge).toHaveStyle({ color: '#f87171' });
+    expect(badge.className).toContain('chip--danger');
   });
 
-  it('applies correct color for low risk', () => {
+  it('applies ok chip class for low risk', () => {
     render(<RiskBadge level="low" />);
     const badge = screen.getByTestId('risk-badge');
-    expect(badge).toHaveStyle({ color: '#4ade80' });
+    expect(badge.className).toContain('chip--ok');
+  });
+
+  it('applies warn chip class for medium risk', () => {
+    render(<RiskBadge level="medium" />);
+    const badge = screen.getByTestId('risk-badge');
+    expect(badge.className).toContain('chip--warn');
   });
 });

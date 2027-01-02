@@ -11,13 +11,15 @@ async function fillAndSubmit(overrides: { receiver?: string; amount?: string } =
   const amount   = overrides.amount   ?? '500';
 
   if (receiver !== undefined) {
-    await user.clear(screen.getByLabelText('Receiver (Merchant ID)'));
-    if (receiver) await user.type(screen.getByLabelText('Receiver (Merchant ID)'), receiver);
+    const receiverInput = screen.getByRole('textbox', { name: /receiver/i });
+    await user.clear(receiverInput);
+    if (receiver) await user.type(receiverInput, receiver);
   }
 
   if (amount !== undefined) {
-    await user.clear(screen.getByLabelText('Amount'));
-    if (amount) await user.type(screen.getByLabelText('Amount'), amount);
+    const amountInput = screen.getByRole('spinbutton', { name: /amount/i });
+    await user.clear(amountInput);
+    if (amount) await user.type(amountInput, amount);
   }
 
   await user.click(screen.getByTestId('submit-btn'));
@@ -26,12 +28,12 @@ async function fillAndSubmit(overrides: { receiver?: string; amount?: string } =
 describe('TransactionForm', () => {
   it('renders all form fields', () => {
     render(<TransactionForm onSubmit={vi.fn()} />);
-    expect(screen.getByLabelText('Sender (Customer)')).toBeInTheDocument();
-    expect(screen.getByLabelText('Receiver (Merchant ID)')).toBeInTheDocument();
-    expect(screen.getByLabelText('Amount')).toBeInTheDocument();
-    expect(screen.getByLabelText('Currency')).toBeInTheDocument();
-    expect(screen.getByLabelText('Transaction Type')).toBeInTheDocument();
-    expect(screen.getByLabelText('Country Code')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /sender/i })).toBeInTheDocument();
+    expect(screen.getByRole('textbox',  { name: /receiver/i })).toBeInTheDocument();
+    expect(screen.getByRole('spinbutton', { name: /amount/i })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /currency/i })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /payment method/i })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /origin country/i })).toBeInTheDocument();
     expect(screen.getByTestId('submit-btn')).toBeInTheDocument();
   });
 
@@ -58,20 +60,19 @@ describe('TransactionForm', () => {
   it('shows error when amount is invalid', async () => {
     render(<TransactionForm onSubmit={vi.fn()} />);
     await fillAndSubmit({ amount: '-50' });
-    expect(await screen.findByText('Enter a valid positive amount')).toBeInTheDocument();
+    expect(await screen.findByText('Enter a positive amount')).toBeInTheDocument();
   });
 
   it('does not call onSubmit when receiver is missing', async () => {
     const onSubmit = vi.fn();
     render(<TransactionForm onSubmit={onSubmit} />);
-    // Click submit without filling receiver
     fireEvent.click(screen.getByTestId('submit-btn'));
     await waitFor(() => expect(onSubmit).not.toHaveBeenCalled());
   });
 
   it('renders loading state when loading=true', () => {
     render(<TransactionForm onSubmit={vi.fn()} loading={true} />);
-    expect(screen.getByTestId('submit-btn')).toHaveTextContent('Analyzing Transaction…');
+    expect(screen.getByTestId('submit-btn')).toHaveTextContent('Analyzing…');
     expect(screen.getByTestId('submit-btn')).toBeDisabled();
   });
 
@@ -83,7 +84,7 @@ describe('TransactionForm', () => {
   it('resets receiver and amount after successful submission', async () => {
     render(<TransactionForm onSubmit={vi.fn()} />);
     await fillAndSubmit({ receiver: 'merchant_xyz', amount: '300' });
-    expect(screen.getByLabelText('Receiver (Merchant ID)')).toHaveValue('');
-    expect(screen.getByLabelText('Amount')).toHaveValue(null);
+    expect(screen.getByRole('textbox',    { name: /receiver/i })).toHaveValue('');
+    expect(screen.getByRole('spinbutton', { name: /amount/i })).toHaveValue(null);
   });
 });
