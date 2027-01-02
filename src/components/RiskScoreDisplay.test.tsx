@@ -8,9 +8,9 @@ describe('RiskScoreDisplay', () => {
     expect(screen.getByTestId('risk-score-display')).toHaveTextContent('72');
   });
 
-  it('renders "RISK SCORE / 100" label', () => {
+  it('renders "/ 100" label', () => {
     render(<RiskScoreDisplay score={30} level="low" />);
-    expect(screen.getByTestId('risk-score-display')).toHaveTextContent('RISK SCORE / 100');
+    expect(screen.getByTestId('risk-score-display')).toHaveTextContent('/ 100');
   });
 
   it('renders SVG arc element', () => {
@@ -21,12 +21,12 @@ describe('RiskScoreDisplay', () => {
   it('arc stroke color matches high risk color', () => {
     render(<RiskScoreDisplay score={80} level="high" />);
     const arc = screen.getByTestId('risk-arc');
-    expect(arc).toHaveAttribute('stroke', '#f87171');
+    expect(arc).toHaveAttribute('stroke', '#f04444');
   });
 
   it('arc stroke color matches low risk color', () => {
     render(<RiskScoreDisplay score={10} level="low" />);
     const arc = screen.getByTestId('risk-arc');
-    expect(arc).toHaveAttribute('stroke', '#4ade80');
+    expect(arc).toHaveAttribute('stroke', '#34c77b');
   });
 });
